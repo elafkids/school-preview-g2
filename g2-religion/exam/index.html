@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>المدرسة - تانية ابتدائي دين إسلامي - إيلاف كيدز (مسودة)</title>
+<meta name="theme-color" content="#7048e8">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Cairo,Tahoma,Arial,sans-serif;background:#f1ecff;color:#2b2540;font-size:18px;line-height:1.6}
+.top{background:#7048e8;color:#fff;padding:14px 16px;text-align:center}
+.top h1{margin:0;font-size:22px;font-weight:800}
+.top p{margin:2px 0 0;font-size:15px;opacity:.95}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+.draft{background:#fff;border:2px dashed #7048e8;color:#5a35c8;border-radius:12px;padding:8px 12px;text-align:center;font-weight:700;margin-bottom:12px;font-size:15px}
+.card{background:#fff;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.big{display:block;width:100%;border:0;border-radius:18px;background:#7048e8;color:#fff;font-family:inherit;font-size:22px;font-weight:800;padding:16px;margin:10px 0;cursor:pointer;text-align:center;text-decoration:none}
+.big.alt{background:#2bb673}
+.big.off{background:#bbb}
+.bar{height:12px;background:#ddd4ff;border-radius:8px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:12px;background:#7048e8;width:0}
+.meta{display:flex;justify-content:space-between;font-weight:700;color:#5a35c8}
+.qt{font-size:24px;font-weight:800;margin:10px 0}
+.opt{display:block;width:100%;border:3px solid #d4c8ff;background:#fff;border-radius:14px;font-family:inherit;font-size:22px;font-weight:800;padding:14px;margin:10px 0;cursor:pointer;color:#2b2540;text-align:right}
+.opt.sel{background:#e6dcff;border-color:#7048e8}
+.opt.good{background:#d3f5e3;border-color:#2bb673}
+.opt.bad{background:#ffd9d9;border-color:#e03131}
+.nav{display:flex;margin-top:8px}
+.nav button{flex:1;margin:0 4px}
+.score{font-size:46px;font-weight:800;text-align:center;color:#7048e8}
+.rv{border-bottom:1px solid #eee;padding:8px 0;font-size:17px}
+.rv b{color:#e03131}
+.hide{display:none}
+.foot{text-align:center;color:#8a7fb0;font-size:14px;padding:16px}
+</style>
+</head>
+<body>
+<div class="top"><h1>📝 امتحان الترم</h1><p>تانية ابتدائي · دين إسلامي · الترم الأول</p></div>
+<div class="wrap">
+<div class="draft">مسودة للمراجعة فقط - مش منشورة ومش ظاهرة في الموقع</div>
+<div id="start" class="card">
+ <h2 style="margin:0 0 6px">بنك أسئلة زي الامتحان</h2>
+ <p style="margin:0">٣٠ سؤال على الترم كله. جاوب لوحدك من غير تلميحات، وهتشوف درجتك في الآخر. تقدر تسمع كل سؤال بالصوت.</p>
+ <button class="big" id="go">ابدأ الامتحان ▶</button>
+ <a class="big alt" href="../">⬅ رجوع للدروس</a>
+</div>
+<div id="exam" class="card hide">
+ <div class="meta"><span id="cnt"></span><span id="tm">٠٠:٠٠</span></div>
+ <div class="bar"><i id="pb"></i></div>
+ <button class="big alt" id="spk">🔊 اسمع السؤال</button>
+ <div class="qt" id="qt"></div>
+ <div id="opts"></div>
+ <div class="nav"><button class="big" id="prev">السابق</button><button class="big" id="next">التالي</button></div>
+</div>
+<div id="res" class="card hide">
+ <div class="score" id="sc"></div>
+ <div id="msg" style="text-align:center;font-weight:800;font-size:22px"></div>
+ <h3>راجع إجاباتك</h3>
+ <div id="rv"></div>
+ <button class="big" id="again">امتحان جديد (ترتيب مختلف) 🔁</button>
+ <a class="big alt" href="../">⬅ رجوع للدروس</a>
+</div>
+<div class="foot">إيلاف كيدز · مسودة نسخة تجريبية</div>
+</div>
+<audio id="au" preload="none"></audio>
+<script>
+var DATA={"qs": [{"id": "r2_exam_q01", "q": "من أسماء الله الحسنى:", "o": ["السميع", "الجبار الظالم", "الغائب"], "a": 0, "lt": "الله تعالى السميع", "p": 8}, {"id": "r2_exam_q02", "q": "ليلة القدر خير من:", "o": ["مية شهر", "ألف شهر", "ألف يوم"], "a": 1, "lt": "سورة القدر، تلاوة وحفظ وتفسير", "p": 12}, {"id": "r2_exam_q03", "q": "من أسماء الله الحسنى اللي بتعني إنه يرانا:", "o": ["الشكور", "السميع", "البصير"], "a": 2, "lt": "الله تعالى البصير", "p": 36}, {"id": "r2_exam_q04", "q": "بنبدأ الأذان بقول الله أكبر:", "o": ["٤ مرات", "مرتين", "مرة"], "a": 0, "lt": "الأذان", "p": 18}, {"id": "r2_exam_q05", "q": "اللي طمأنت النبي هي:", "o": ["السيدة عائشة", "السيدة خديجة", "السيدة فاطمة"], "a": 1, "lt": "نزول الوحي على النبي صلى الله عليه وسلم", "p": 21}, {"id": "r2_exam_q06", "q": "نبي الله شعيب أُرسل إلى قوم:", "o": ["ثمود", "عاد", "مدين"], "a": 2, "lt": "نبي الله شعيب عليه السلام", "p": 25}, {"id": "r2_exam_q07", "q": "الطير بتخرج:", "o": ["خماصاً وترجع بطاناً", "شبعانة وترجع جعانة", "نايمة"], "a": 0, "lt": "القيم والأخلاق، التوكل على الله تعالى", "p": 29}, {"id": "r2_exam_q08", "q": "لما نعرف إن الله يرانا نحرص على:", "o": ["الكسل", "فعل الخير", "الغش"], "a": 1, "lt": "الله تعالى البصير", "p": 36}, {"id": "r2_exam_q09", "q": "عدد آيات سورة التين:", "o": ["١٩", "٥", "٨"], "a": 2, "lt": "سورة التين، تلاوة وحفظ وتفسير", "p": 39}, {"id": "r2_exam_q10", "q": "بنصلي الصلاة في جماعة في:", "o": ["المسجد", "الشارع", "المطبخ"], "a": 0, "lt": "صلاة الجماعة", "p": 71}, {"id": "r2_exam_q11", "q": "الإقامة هي إعلان عن:", "o": ["نهاية الصوم", "قرب بدء الصلاة", "انتهاء الصلاة"], "a": 1, "lt": "الإقامة", "p": 45}, {"id": "r2_exam_q12", "q": "أول من آمن من الرجال:", "o": ["عثمان", "عمر", "أبو بكر الصديق"], "a": 2, "lt": "بداية الدعوة، الدعوة السرية", "p": 48}, {"id": "r2_exam_q13", "q": "لما لحقهم فرعون:", "o": ["شق الله البحر لموسى", "غرق موسى", "رجعوا مصر"], "a": 0, "lt": "نبي الله موسى عليه السلام", "p": 51}, {"id": "r2_exam_q14", "q": "نحافظ على الجسم بـ:", "o": ["السهر", "الأكل الصحي والرياضة", "الحلويات كتير"], "a": 1, "lt": "القيم والأخلاق، قصة الأمانة في الحفاظ على الج", "p": 56}, {"id": "r2_exam_q15", "q": "بنشكر الله على:", "o": ["اللعب بس", "مشاكلنا بس", "نعمه"], "a": 2, "lt": "الله تعالى الشكور", "p": 63}, {"id": "r2_exam_q16", "q": "عدد آيات سورة الشرح:", "o": ["٨", "٥", "١١"], "a": 0, "lt": "سورة الشرح، تلاوة وحفظ وتفسير", "p": 66}, {"id": "r2_exam_q17", "q": "ما ودعك ربك وما قلى معناها:", "o": ["ربنا زعل منك", "ربنا مسبكش", "ربنا نسيك"], "a": 1, "lt": "من سور التلاوة والحفظ، سورة الضحى", "p": 70}, {"id": "r2_exam_q18", "q": "بنشكر الله على نعمه، وهو اسمه:", "o": ["القهار", "الجبار", "الشكور"], "a": 2, "lt": "الله تعالى الشكور", "p": 63}, {"id": "r2_exam_q19", "q": "نادى النبي أهل مكة من على جبل:", "o": ["الصفا", "أحد", "حراء"], "a": 0, "lt": "الدعوة الجهرية", "p": 73}, {"id": "r2_exam_q20", "q": "كان داود يصنع الأدوات من:", "o": ["الخشب", "الحديد", "الذهب"], "a": 1, "lt": "نبي الله داود عليه السلام", "p": 76}, {"id": "r2_exam_q21", "q": "السراء معناها:", "o": ["وقت النوم", "وقت الشدة", "وقت الفرح"], "a": 2, "lt": "القيم والأخلاق، قصة في السراء والضراء", "p": 78}, {"id": "r2_exam_q22", "q": "الحديث بيزرع في قلوبنا:", "o": ["الراحة والاطمئنان", "الخوف", "الكسل"], "a": 0, "lt": "الله تعالى السميع", "p": 8}, {"id": "r2_exam_q23", "q": "ليلة القدر في شهر:", "o": ["رجب", "رمضان", "محرم"], "a": 1, "lt": "سورة القدر، تلاوة وحفظ وتفسير", "p": 12}, {"id": "r2_exam_q24", "q": "جزاؤهم عند ربهم:", "o": ["قصور في الدنيا", "مال كتير", "جنات عدن"], "a": 2, "lt": "من سور التلاوة والحفظ، سورة البينة", "p": 17}, {"id": "r2_exam_q25", "q": "الأذان هو:", "o": ["نداء للصلاة", "نداء للأكل", "نداء للمدرسة"], "a": 0, "lt": "الأذان", "p": 18}, {"id": "r2_exam_q26", "q": "أول ما نزل من القرآن:", "o": ["الفاتحة", "اقرأ باسم ربك الذي خلق", "الإخلاص"], "a": 1, "lt": "نزول الوحي على النبي صلى الله عليه وسلم", "p": 21}, {"id": "r2_exam_q27", "q": "نجّى الله:", "o": ["محدش", "القوم كلهم", "شعيباً والمؤمنين"], "a": 2, "lt": "نبي الله شعيب عليه السلام", "p": 25}, {"id": "r2_exam_q28", "q": "ترك العمل وقول متوكل على الله:", "o": ["كسل", "توكل", "شكر"], "a": 0, "lt": "القيم والأخلاق، التوكل على الله تعالى", "p": 29}, {"id": "r2_exam_q29", "q": "الإحسان أن تعبد الله:", "o": ["وأنت نايم", "كأنك تراه", "من غير نية"], "a": 1, "lt": "الله تعالى البصير", "p": 36}, {"id": "r2_exam_q30", "q": "سميت سورة التين بكده لأن الله أقسم بـ:", "o": ["الليل والنهار", "الشمس والقمر", "التين والزيتون"], "a": 2, "lt": "سورة التين، تلاوة وحفظ وتفسير", "p": 39}]};
+var AR='٠١٢٣٤٥٦٧٨٩';function ad(n){return String(n).replace(/[0-9]/g,function(d){return AR.charAt(d)})}
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.appendChild(document.createTextNode(x));return e}
+var au=$('au'),Q=[],ans=[],i=0,t0=0,tmr=null;
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var x=a[k];a[k]=a[j];a[j]=x}return a}
+function clock(){var s=Math.floor((new Date().getTime()-t0)/1000),m=Math.floor(s/60);s=s%60;$('tm').firstChild.nodeValue=ad((m<10?'0':'')+m+':'+(s<10?'0':'')+s)}
+function start(rand){Q=rand?shuffle(DATA.qs):DATA.qs.slice();ans=[];for(var k=0;k<Q.length;k++)ans.push(null);i=0;
+ $('start').className='card hide';$('res').className='card hide';$('exam').className='card';t0=new Date().getTime();$('tm').appendChild(document.createTextNode(''));
+ if(tmr)clearInterval(tmr);tmr=setInterval(clock,1000);show()}
+function show(){au.pause();var q=Q[i];$('cnt').innerHTML='';$('cnt').appendChild(document.createTextNode('سؤال '+ad(i+1)+' من '+ad(Q.length)));
+ $('pb').style.width=Math.round((i+1)*100/Q.length)+'%';$('qt').setAttribute('dir','auto');$('qt').innerHTML='';$('qt').appendChild(document.createTextNode(q.q));
+ var o=$('opts');o.innerHTML='';
+ for(var k=0;k<q.o.length;k++){(function(k){var b=el('button','opt'+(ans[i]===k?' sel':''),q.o[k]);b.setAttribute('dir','auto');b.onclick=function(){ans[i]=k;show()};o.appendChild(b)})(k)}
+ $('prev').className='big'+(i===0?' off':'');$('next').firstChild.nodeValue=(i===Q.length-1?'إنهاء وشوف الدرجة':'التالي');
+ $('spk').firstChild.nodeValue='🔊 اسمع السؤال'}
+$('spk').onclick=function(){au.onerror=function(){$('spk').firstChild.nodeValue='الصوت لسه مش جاهز'};au.src='audio/'+Q[i].id+'.mp3';au.play()};
+$('prev').onclick=function(){if(i>0){i--;show()}};
+$('next').onclick=function(){if(i<Q.length-1){i++;show();return}
+ var un=0;for(var k=0;k<ans.length;k++)if(ans[k]===null)un++;
+ if(un>0&&!confirm('لسه في '+ad(un)+' سؤال من غير إجابة. تنهي الامتحان؟'))return;finish()};
+function finish(){au.pause();clearInterval(tmr);var r=0,rv=$('rv');rv.innerHTML='';
+ for(var k=0;k<Q.length;k++){var q=Q[k],ok=ans[k]===q.a;if(ok)r++;
+  var d=el('div','rv');d.setAttribute('dir','auto');d.appendChild(el('span','',ad(k+1)+') '+q.q+' '));
+  if(ok){d.appendChild(el('span','','✅'))}else{var b=el('b','','❌ الصح: '+q.o[q.a]);d.appendChild(b);d.appendChild(el('span','',' (راجع '+q.lt+'، صفحة '+ad(q.p)+')'))}
+  rv.appendChild(d)}
+ $('sc').innerHTML='';$('sc').appendChild(document.createTextNode(ad(r)+' / '+ad(Q.length)));
+ var p=r/Q.length;$('msg').innerHTML='';$('msg').appendChild(document.createTextNode(p>=0.9?'ممتاز! 🌟':p>=0.75?'جيد جداً 👏':p>=0.5?'كويس، راجع الأخطاء وجرّب تاني 💪':'محتاج مراجعة أكتر، ارجع للدروس واسمعها تاني 📖'));
+ $('exam').className='card hide';$('res').className='card'}
+$('go').onclick=function(){start(false)};
+$('again').onclick=function(){start(true)};
+</script>
+</body>
+</html>
